@@ -95,6 +95,7 @@
         $('signGroup').hidden = isBrina;
         $('bubbleGroup').hidden = !isBrina;
         $('expressionGroup').hidden = isBrina;
+        $('optionsNewBadge').hidden = isBrina;
         stage.dataset.character = controls.character.value;
         stage.classList.toggle('is-transparent', controls.background.value === 'transparent');
         $('fontSizeValue').value = `${Math.round(Number(controls.size.value) * 100)}%`;
