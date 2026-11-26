@@ -8,20 +8,20 @@
     const textInput = $('textInput');
     const controls = {
         character: $('characterSelect'), font: $('fontSelect'), color: $('colorPicker'),
-        size: $('fontSizeSlider'), background: $('bgSelect'), sign: $('signSelect'), bubble: $('bubbleSelect')
+        size: $('fontSizeSlider'), background: $('bgSelect'), sign: $('signSelect'), bubble: $('bubbleSelect'),
+        expression: $('expressionSelect')
     };
     const exportButtons = [$('downloadBtn'), $('shareBtn'), $('copyBtn')];
     const STORAGE_KEY = 'sign-studio-draft-v1';
     const defaults = {
         character: 'deacon-al', message: '', font: 'Arial',
-        color: '#202820', size: '1', background: 'white', sign: 'white', bubble: 'big'
+        color: '#202820', size: '1', background: 'white', sign: 'white', bubble: 'big', expression: 'happy'
     };
     const imagePaths = {
         'deacon-al': {
-            white_white: 'man_white_bg_white_sign.png',
-            white_cardboard: 'man_white_bg_cardboard_sign.png',
-            transparent_white: 'man_transparent_bg_white_sign.png',
-            transparent_cardboard: 'man_transparent_bg_cardboard_sign.png'
+            backgrounds: { white: 'W', transparent: 'T' },
+            signs: { white: 'W', cardboard: 'C' },
+            expressions: { happy: 'H', sad: 'S', angry: 'A' }
         },
         brina: {
             white_big: 'notdcnal/bigbubblewhitebg.png',
@@ -94,6 +94,7 @@
         const isBrina = controls.character.value === 'brina';
         $('signGroup').hidden = isBrina;
         $('bubbleGroup').hidden = !isBrina;
+        $('expressionGroup').hidden = isBrina;
         stage.dataset.character = controls.character.value;
         stage.classList.toggle('is-transparent', controls.background.value === 'transparent');
         $('fontSizeValue').value = `${Math.round(Number(controls.size.value) * 100)}%`;
@@ -125,7 +126,9 @@
         const version = ++loadVersion;
         const character = controls.character.value;
         const variant = character === 'brina' ? controls.bubble.value : controls.sign.value;
-        const path = imagePaths[character][`${controls.background.value}_${variant}`];
+        const path = character === 'brina'
+            ? imagePaths.brina[`${controls.background.value}_${variant}`]
+            : `${imagePaths['deacon-al'].backgrounds[controls.background.value]}${imagePaths['deacon-al'].signs[controls.sign.value]}${imagePaths['deacon-al'].expressions[controls.expression.value]}.png`;
         loading = true;
         syncControls();
         stage.classList.remove('has-error', 'is-switching');
@@ -267,7 +270,8 @@
 
     function filename() {
         const variant = controls.character.value === 'brina' ? controls.bubble.value : controls.sign.value;
-        return `${controls.character.value}-${variant}-${controls.background.value}.png`;
+        const expression = controls.character.value === 'deacon-al' ? `-${controls.expression.value}` : '';
+        return `${controls.character.value}-${variant}-${controls.background.value}${expression}.png`;
     }
 
     function downloadBlob(blob, name) {
@@ -293,7 +297,7 @@
 
     textInput.addEventListener('input', updateText);
     for (const key of ['font', 'color', 'size']) controls[key].addEventListener('input', updateText);
-    for (const key of ['character', 'background', 'sign', 'bubble']) {
+    for (const key of ['character', 'background', 'sign', 'bubble', 'expression']) {
         controls[key].addEventListener('change', () => {
             if (key === 'character') {
                 const url = new URL(window.location.href);
@@ -310,7 +314,7 @@
         updateText();
     });
     $('resetStyleBtn').addEventListener('click', () => {
-        for (const key of ['font', 'color', 'size', 'background', 'sign', 'bubble']) controls[key].value = defaults[key];
+        for (const key of ['font', 'color', 'size', 'background', 'sign', 'bubble', 'expression']) controls[key].value = defaults[key];
         persistDraft();
         updateImageSource();
         toast('Style reset.');
