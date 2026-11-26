@@ -38,7 +38,7 @@ canvas { display: block; width: auto; height: auto; max-height: 100%; max-width:
 .expand-button .icon { width: 18px; height: 18px; }
 .editor-panel { min-width: 0; padding: 16px 20px 20px; display: flex; flex-direction: column; }
 .field-heading { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.field-heading > label, summary > span { font-weight: 600; font-size: 14px; }
+.field-heading > label, .summary-label { font-weight: 600; font-size: 14px; }
 .text-button { color: var(--green); background: transparent; border: 0; padding: 10px 0 10px 10px; font-size: 12px; font-weight: 600; min-height: 44px; }
 textarea { display: block; width: 100%; min-height: 112px; max-height: 280px; resize: vertical; padding: 12px; line-height: 1.5; font-size: 16px; color: var(--ink); background: var(--surface); border: 1px solid #ccd4c6; border-radius: 9px; }
 textarea:focus { border-color: var(--green); }
@@ -48,10 +48,13 @@ textarea::placeholder { color: #7f887c; }
 .customization { margin-top: 16px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 summary { min-height: 54px; display: flex; justify-content: space-between; align-items: center; gap: 8px; list-style: none; }
 summary::-webkit-details-marker { display: none; }
+.summary-label { display: inline-flex; align-items: center; gap: 7px; }
+.new-badge { display: inline-flex; align-items: center; min-height: 0; padding: 1px 4px; border: 1px solid #bdd2b9; border-radius: 999px; background: #edf5e9; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .055em; line-height: 1; text-transform: uppercase; vertical-align: middle; }
 summary > .icon { width: 18px; height: 18px; transition: transform .2s; }
 details[open] summary > .icon { transform: rotate(180deg); }
 .customization-content { display: flex; flex-direction: column; gap: 16px; padding-bottom: 4px; }
 .control-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.control-row-options { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .control-group { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
 .control-group > label, .size-group label { font-size: 12px; font-weight: 600; }
 input[type="color"] { padding: 5px; border: 1px solid #d9ddd3; border-radius: 8px; height: 46px; width: 100%; background: var(--surface); }
@@ -102,6 +105,9 @@ button:active:enabled { transform: translateY(1px); }
 @media (max-width: 360px) {
     #shareBtn span { display: none; }
     #shareBtn { width: 49px; }
+}
+@media (max-width: 460px) {
+    .control-row-options { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 760px) and (max-height: 720px) {
     .canvas-stage { height: 200px; }
